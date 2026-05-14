@@ -1,0 +1,293 @@
+/* ================================================================
+   PPT 公共样式
+   --------------------------------------------------
+   多 thread 协作约定：改这个文件 = 公共文件改动
+   按 AGENT.md §4.3 协议先声明再串行改
+   ================================================================ */
+
+* {
+  box-sizing: border-box;
+}
+
+html, body {
+  margin: 0;
+  padding: 0;
+  font-family: 'Source Han Sans SC', 'PingFang SC', 'Microsoft YaHei',
+               'Inter', 'Helvetica Neue', sans-serif;
+  background: #f4f4f6;
+  color: #1a1a1a;
+}
+
+/* ---------- 顶部 tab 导航 ---------- */
+#tabs {
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  padding: 10px 16px;
+  background: #fff;
+  border-bottom: 1px solid #e2e2e6;
+  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.04);
+}
+
+#tabs button {
+  padding: 6px 14px;
+  border: 1px solid #d0d0d6;
+  border-radius: 999px;
+  background: #fff;
+  color: #444;
+  font-size: 14px;
+  cursor: pointer;
+  transition: all 0.15s;
+}
+
+#tabs button:hover {
+  background: #f0f0f4;
+  border-color: #999;
+}
+
+#tabs button.active {
+  background: #1a1a1a;
+  color: #fff;
+  border-color: #1a1a1a;
+}
+
+/* ---------- 主区（每页 16:9 容器） ---------- */
+#stage {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: calc(100vh - 110px);
+  padding: 30px 16px;
+}
+
+.slide {
+  width: 1280px;
+  height: 720px;
+  max-width: 100%;
+  aspect-ratio: 16 / 9;
+  padding: 60px 80px;
+  background: #fff;
+  border-radius: 12px;
+  box-shadow: 0 4px 24px rgba(0, 0, 0, 0.08);
+  overflow: hidden;
+  display: none;          /* 默认隐藏 */
+  flex-direction: column;
+}
+
+.slide.active {
+  display: flex;          /* 只有当前页显示 */
+}
+
+/* ---------- 字体层级 ---------- */
+.slide h1 {
+  font-size: 56px;
+  font-weight: 700;
+  margin: 0 0 20px 0;
+  color: #111;
+}
+
+.slide h2 {
+  font-size: 36px;
+  font-weight: 600;
+  margin: 0 0 18px 0;
+  color: #222;
+}
+
+.slide h3 {
+  font-size: 24px;
+  font-weight: 600;
+  margin: 0 0 12px 0;
+  color: #333;
+}
+
+.slide p {
+  font-size: 22px;
+  line-height: 1.6;
+  margin: 0 0 14px 0;
+}
+
+.slide .tagline {
+  font-size: 24px;
+  color: #666;
+  font-weight: 400;
+  margin: 0 0 30px 0;
+}
+
+.slide .dim {
+  color: #888;
+  font-size: 18px;
+}
+
+/* ---------- 列表 ---------- */
+.slide ul, .slide ol {
+  font-size: 22px;
+  line-height: 1.8;
+  padding-left: 28px;
+}
+
+.slide ul li, .slide ol li {
+  margin-bottom: 8px;
+}
+
+/* ---------- 两栏布局 ---------- */
+.two-col {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 40px;
+  flex: 1;
+}
+
+.three-col {
+  display: grid;
+  grid-template-columns: 1fr 1fr 1fr;
+  gap: 30px;
+  flex: 1;
+}
+
+/* ---------- 图 ---------- */
+.figure {
+  text-align: center;
+  margin: 20px 0;
+}
+
+.figure img {
+  max-width: 100%;
+  max-height: 480px;
+  border-radius: 8px;
+}
+
+.figure figcaption {
+  margin-top: 8px;
+  font-size: 16px;
+  color: #888;
+}
+
+/* ---------- 代码块 ---------- */
+.code, pre.code {
+  background: #1e1e1e;
+  color: #d4d4d4;
+  padding: 16px 20px;
+  border-radius: 8px;
+  font-family: 'Cascadia Code', 'Fira Code', Consolas, monospace;
+  font-size: 16px;
+  line-height: 1.5;
+  overflow-x: auto;
+}
+
+/* ---------- 强调色块 ---------- */
+.kbd, .accent {
+  display: inline-block;
+  padding: 2px 8px;
+  background: #fff3cd;
+  border-radius: 4px;
+  font-weight: 600;
+}
+
+/* ---------- 演讲者备注（默认隐藏） ---------- */
+.speaker-notes {
+  display: none;
+}
+
+#stage.show-notes .speaker-notes {
+  display: block;
+  margin-top: 24px;
+  padding: 14px 18px;
+  background: #fffbe6;
+  border-left: 4px solid #f0c000;
+  font-size: 16px;
+  color: #555;
+  line-height: 1.6;
+}
+
+#stage.show-notes .speaker-notes::before {
+  content: "📝 备注：";
+  font-weight: 600;
+  color: #b07a00;
+}
+
+/* ---------- 底部控制栏 ---------- */
+#footer {
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 14px;
+  padding: 10px;
+  background: rgba(255, 255, 255, 0.95);
+  border-top: 1px solid #e2e2e6;
+  font-size: 14px;
+}
+
+#footer button {
+  padding: 6px 14px;
+  border: 1px solid #d0d0d6;
+  border-radius: 6px;
+  background: #fff;
+  color: #444;
+  cursor: pointer;
+  font-size: 14px;
+}
+
+#footer button:hover {
+  background: #f0f0f4;
+}
+
+#counter {
+  color: #888;
+  font-variant-numeric: tabular-nums;
+  min-width: 60px;
+  text-align: center;
+}
+
+/* ---------- 打印 / 出 PDF ---------- */
+@media print {
+  @page {
+    size: 1280px 720px;
+    margin: 0;
+  }
+
+  body {
+    background: #fff;
+  }
+
+  #tabs, #footer {
+    display: none !important;
+  }
+
+  #stage {
+    display: block;
+    padding: 0;
+    min-height: auto;
+  }
+
+  /* 打印时所有页都显示（覆盖 .active 限制），每页一张 */
+  .slide {
+    display: flex !important;
+    width: 1280px;
+    height: 720px;
+    box-shadow: none;
+    border-radius: 0;
+    page-break-after: always;
+    margin: 0;
+  }
+
+  .slide:last-child {
+    page-break-after: auto;
+  }
+}
+
+/* "打印 / 出 PDF" 按钮按下后，让所有页面显示给浏览器 print 看到 */
+body.printing #stage {
+  display: block;
+}
+
+body.printing .slide {
+  display: flex !important;
+  margin-bottom: 12px;
+}

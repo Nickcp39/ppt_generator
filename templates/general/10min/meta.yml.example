@@ -1,0 +1,22 @@
+# meta.yml 模板（实例化时改名为 meta.yml）
+topic: 待填                     # 必须是 templates/topics/ 下已存在的 slug
+occasion: 待填                  # 自由文本，例："海外优青答辩" / "求职 talk"
+duration_minutes: 10
+audience: 待填                  # 自由文本，例："评委" / "research scientist"
+language: zh                   # zh | en | bilingual
+template_used: templates/general/10min/
+status: planning               # planning | drafting | reviewing | final | archived
+deadline: YYYY-MM-DD
+created_at: YYYY-MM-DD
+
+# 控制 index.html tab 顺序；增减页数同步改 index.html 的 PAGES 数组
+pages:
+  - page-1-intro.html
+  - page-2-research.html
+  - page-3-core.html
+  - page-4-future.html
+  - page-5-team.html
+  - page-6-qa.html
+
+notes: |
+  自由文本：联系人、关联简历投递、注意事项

@@ -1,0 +1,21 @@
+# 迭代沙盒
+build/
+
+# 编译产物默认排除（避免误入库 V<N> 快照、临时导出）
+*.pdf
+*.pptx
+
+# 例外：每个 deck 的定稿入库
+!decks/**/slides.pdf
+
+# 例外：assets 目录里的图正常入库（图片不在 *.pdf / *.pptx 屏蔽范围，无需例外）
+
+# 参考素材（本地保留 / 不入库，单 deck 可达 500MB+）
+refs/
+
+# Node 依赖
+node_modules/
+
+# 压缩包 / 系统垃圾
+*.zip
+__MACOSX/

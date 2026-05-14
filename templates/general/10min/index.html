@@ -1,0 +1,327 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+  <meta charset="UTF-8" />
+  <title>PPT - 10 分钟</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <nav id="tabs"></nav>
+
+  <main id="stage">
+
+    <!-- ╔══════════════════════════════════════════════════════════════════╗ -->
+    <!-- ║  PAGE 1 / 6 — 自我介绍                                            ║ -->
+    <!-- ║  时长：0:00 - 0:30（30 秒，5%）                                    ║ -->
+    <!-- ║  目标：一句话定位 + 评委记住"我 = 做 XX 的人"                       ║ -->
+    <!-- ║  避雷：不要流水账简历                                              ║ -->
+    <!-- ║  改这一段时其他 thread 不要碰其他 PAGE                             ║ -->
+    <!-- ╚══════════════════════════════════════════════════════════════════╝ -->
+    <section class="slide" data-page="1" data-label="1. 自我介绍">
+      <h1>{{ 中文姓名 · English Name }}</h1>
+      <p class="tagline">{{ 一句话定位："做 XX 临床场景的医学大模型" }}</p>
+
+      <ul>
+        <li>{{ 学历 / 当前 affiliation：UB BME PhD 2026 }}</li>
+        <li>{{ 海外经历 / 关键标签：光声成像 + 医学 AI }}</li>
+        <li>{{ 当前阶段：2026.06 答辩，2026.07 回国 }}</li>
+      </ul>
+
+      <aside class="speaker-notes">
+        一句话定位讲完不超过 10 秒。重点让评委把你跟一个具体方向钉在一起。
+        不要罗列所有学历经历——挑跟"场合卖点"对得上的 1-2 条。
+      </aside>
+    </section>
+
+
+    <!-- ╔══════════════════════════════════════════════════════════════════╗ -->
+    <!-- ║  PAGE 2 / 6 — 已有研究 / 项目                                     ║ -->
+    <!-- ║  时长：0:30 - 3:30（3 分钟，30%）                                  ║ -->
+    <!-- ║  目标：选 2-3 个最能撑起场合卖点的工作，串成一条线                  ║ -->
+    <!-- ║  避雷：每个工作堆细节会爆时间                                       ║ -->
+    <!-- ║  改这一段时其他 thread 不要碰其他 PAGE                             ║ -->
+    <!-- ╚══════════════════════════════════════════════════════════════════╝ -->
+    <section class="slide" data-page="2" data-label="2. 已有研究">
+      <h2>已有研究 / 项目</h2>
+
+      <div class="three-col">
+        <div>
+          <h3>{{ 工作 1 标题 }}</h3>
+          <p class="dim">{{ 问题：1 句话 }}</p>
+          <p>{{ 方法亮点：1-2 句 }}</p>
+          <p class="accent">{{ 关键结果：1 个数字 / 1 张图 }}</p>
+        </div>
+        <div>
+          <h3>{{ 工作 2 标题 }}</h3>
+          <p class="dim">{{ 问题：1 句话 }}</p>
+          <p>{{ 方法亮点：1-2 句 }}</p>
+          <p class="accent">{{ 关键结果 }}</p>
+        </div>
+        <div>
+          <h3>{{ 工作 3 标题（可选） }}</h3>
+          <p class="dim">{{ 问题 }}</p>
+          <p>{{ 方法亮点 }}</p>
+          <p class="accent">{{ 关键结果 }}</p>
+        </div>
+      </div>
+
+      <aside class="speaker-notes">
+        一段 3 分钟、3 个工作 = 每个工作 1 分钟。每个只讲：问题、做了啥、结果。
+        串成一条 narrative：从 X 到 Y 再到 Z，体现你的研究路径在收敛 / 在升级。
+        不要给每个工作起独立标题页——会浪费 30 秒切场。
+      </aside>
+    </section>
+
+
+    <!-- ╔══════════════════════════════════════════════════════════════════╗ -->
+    <!-- ║  PAGE 3 / 6 — 核心工作（论文 / 旗舰项目）深讲                      ║ -->
+    <!-- ║  时长：3:30 - 5:30（2 分钟，20%）                                  ║ -->
+    <!-- ║  目标：选 1 个旗舰工作，背景 → 方法 → 结果 → 贡献，能撑得住追问      ║ -->
+    <!-- ║  避雷：方法细节超 30 秒、贴一堆公式                                  ║ -->
+    <!-- ║  改这一段时其他 thread 不要碰其他 PAGE                             ║ -->
+    <!-- ╚══════════════════════════════════════════════════════════════════╝ -->
+    <section class="slide" data-page="3" data-label="3. 核心工作">
+      <h2>{{ 旗舰工作标题 }}</h2>
+      <p class="tagline">{{ 一句话定调："为什么这个工作重要" }}</p>
+
+      <div class="two-col">
+        <div>
+          <h3>问题</h3>
+          <p>{{ 临床 / 工程痛点：1-2 句 }}</p>
+
+          <h3>方法</h3>
+          <ul>
+            <li>{{ 关键技术点 1 }}</li>
+            <li>{{ 关键技术点 2 }}</li>
+            <li>{{ 跟 baseline 的差异化 }}</li>
+          </ul>
+        </div>
+
+        <div>
+          <h3>结果</h3>
+          <figure class="figure">
+            <!-- 替换为主结果图：assets/<your-fig>.png -->
+            <img src="assets/placeholder-main-fig.png" alt="主结果图占位" />
+            <figcaption>{{ 一句话点出图里看什么 }}</figcaption>
+          </figure>
+
+          <h3>贡献</h3>
+          <p class="accent">{{ 1 句话讲 take-away }}</p>
+        </div>
+      </div>
+
+      <aside class="speaker-notes">
+        2 分钟拆：30 秒问题、40 秒方法、30 秒结果、20 秒贡献。
+        主结果图必须有：让评委看图就懂，文字只是补充。
+        准备好"如果被追问 X，我会展开 Y"的 backup slide（不放进 6 页正流程，但 deck 目录里可以有）。
+      </aside>
+    </section>
+
+
+    <!-- ╔══════════════════════════════════════════════════════════════════╗ -->
+    <!-- ║  PAGE 4 / 6 — 未来规划 / 应用前景                                  ║ -->
+    <!-- ║  时长：5:30 - 8:30（3 分钟，30%）                                  ║ -->
+    <!-- ║  目标：3-5 年要做什么 + 跟场合对方对得上 + 让评委看到"成长曲线"      ║ -->
+    <!-- ║  避雷：太空泛（"研究医学 AI"），评委看不到具体路径                  ║ -->
+    <!-- ║  改这一段时其他 thread 不要碰其他 PAGE                             ║ -->
+    <!-- ╚══════════════════════════════════════════════════════════════════╝ -->
+    <section class="slide" data-page="4" data-label="4. 未来规划">
+      <h2>未来 3-5 年规划</h2>
+      <p class="tagline">{{ 一句话主线："瞄准 XX 临床场景，做出 YY 级别的系统" }}</p>
+
+      <div class="three-col">
+        <div>
+          <h3>方向 1（近期，1-2 年）</h3>
+          <p class="dim">{{ 子方向名 }}</p>
+          <ul>
+            <li>{{ 具体子项目 1 }}</li>
+            <li>{{ 阶段性产出（论文 / 系统 / 临床合作） }}</li>
+          </ul>
+        </div>
+        <div>
+          <h3>方向 2（中期，2-3 年）</h3>
+          <p class="dim">{{ 子方向名 }}</p>
+          <ul>
+            <li>{{ 子项目 }}</li>
+            <li>{{ 资源 / 经费 / 数据需求 }}</li>
+          </ul>
+        </div>
+        <div>
+          <h3>方向 3（远期，3-5 年）</h3>
+          <p class="dim">{{ 子方向名 }}</p>
+          <ul>
+            <li>{{ 落地形态 }}</li>
+            <li>{{ 产业 / 临床 / 政策衔接 }}</li>
+          </ul>
+        </div>
+      </div>
+
+      <aside class="speaker-notes">
+        跟场合的卖点钉死：海外优青 → 本土特色（嘉善老龄化 / 长三角医保数据等）；
+        求职 talk → 公司业务方向；学术 talk → 领域 hot topic。
+        每个方向都要有"具体到子项目"的颗粒度，不要只到"做大模型"这种层级。
+      </aside>
+    </section>
+
+
+    <!-- ╔══════════════════════════════════════════════════════════════════╗ -->
+    <!-- ║  PAGE 5 / 6 — 团队 / 资源 / 落地                                   ║ -->
+    <!-- ║  时长：8:30 - 9:30（1 分钟，10%）                                  ║ -->
+    <!-- ║  目标：让评委看到你"知道这事要怎么干起来"                           ║ -->
+    <!-- ║  避雷：堆愿景没颗粒度                                              ║ -->
+    <!-- ║  改这一段时其他 thread 不要碰其他 PAGE                             ║ -->
+    <!-- ╚══════════════════════════════════════════════════════════════════╝ -->
+    <section class="slide" data-page="5" data-label="5. 团队需求">
+      <h2>团队 · 资源 · 落地</h2>
+
+      <div class="three-col">
+        <div>
+          <h3>需要的人</h3>
+          <ul>
+            <li>{{ 学生：博士 X 名 / 硕士 Y 名 }}</li>
+            <li>{{ 博士后：方向 Z }}</li>
+            <li>{{ 协作者：临床 / 工程 / 产业 }}</li>
+          </ul>
+        </div>
+        <div>
+          <h3>需要的资源</h3>
+          <ul>
+            <li>{{ 算力 / GPU / 集群 }}</li>
+            <li>{{ 数据：来源 + 合规路径 }}</li>
+            <li>{{ 经费规模 + 主要支出 }}</li>
+          </ul>
+        </div>
+        <div>
+          <h3>落地路径</h3>
+          <ul>
+            <li>{{ 合作机构 / 临床伙伴 }}</li>
+            <li>{{ 工业 / 产业链路 }}</li>
+            <li>{{ 政策 / 准入路径（NMPA / FDA 等） }}</li>
+          </ul>
+        </div>
+      </div>
+
+      <aside class="speaker-notes">
+        1 分钟极限——不要讲超过 5 个 bullet。
+        评委关心的不是你"想要什么"，是"你想清楚没有"。
+        数字越具体越好（"3 名博士 + 200 万经费 + 嘉善人民医院合作"比"需要团队和经费"强 10 倍）。
+      </aside>
+    </section>
+
+
+    <!-- ╔══════════════════════════════════════════════════════════════════╗ -->
+    <!-- ║  PAGE 6 / 6 — Q&A 引导                                            ║ -->
+    <!-- ║  时长：9:30 - 10:00（30 秒，5%）                                   ║ -->
+    <!-- ║  目标：埋 2-3 个你希望被问的方向，引导提问走向你准备好的领域         ║ -->
+    <!-- ║  避雷：留个干巴巴的"Thank You"页                                   ║ -->
+    <!-- ║  改这一段时其他 thread 不要碰其他 PAGE                             ║ -->
+    <!-- ╚══════════════════════════════════════════════════════════════════╝ -->
+    <section class="slide" data-page="6" data-label="6. Q&A 引导">
+      <h2>欢迎提问</h2>
+      <p class="tagline">几个我希望深入聊的方向：</p>
+
+      <ul>
+        <li>{{ 钩子 1：例如"数据合规如何做" }}</li>
+        <li>{{ 钩子 2：例如"评估指标的选择有讨论空间" }}</li>
+        <li>{{ 钩子 3：例如"跟通用 LLM 的差异化壁垒" }}</li>
+      </ul>
+
+      <p class="dim" style="margin-top:auto">
+        {{ 联系方式：邮箱 / GitHub / 主页 }}
+      </p>
+
+      <aside class="speaker-notes">
+        最后这一页只讲 30 秒。"以上是我的汇报，期待跟各位深入交流，特别是 [钩子 1/2/3] 这几个方向" → 直接停。
+        每个钩子背后都要有一张 backup slide（不在 6 页主流程，放在 deck 目录里 backup-*.html，被问到时随时切）。
+        不要在主页面放 backup 内容——会拖时间。
+      </aside>
+    </section>
+
+    <!-- ★★★ 加新页：复制一个 PAGE 块，改 data-page / data-label ★★★ -->
+    <!-- ★★★ 加新页是公共改动，按 AGENT.md §4.3 协议串行做     ★★★ -->
+
+  </main>
+
+  <footer id="footer">
+    <button id="prev" type="button">← 上一页</button>
+    <span id="counter">1 / 6</span>
+    <button id="next" type="button">下一页 →</button>
+    <button id="print" type="button">打印 / 出 PDF</button>
+    <button id="notes" type="button">显示备注</button>
+  </footer>
+
+  <script>
+    /* ================================================================
+       单文件 PPT 切页逻辑
+       --------------------------------------------------
+       多 thread 协作约定：
+       - 改某个 <section class="slide" data-page="N"> 内容 = 改本文件
+         不同 page 段落距离够远，git auto-merge 通常成功
+       - 同一时刻不要两个 thread 改同一 PAGE
+       - 改公共结构（加新页 / 改 nav / 改 footer / 改 JS）= 公共改动
+         按 AGENT.md §4.3 协议串行做
+       ================================================================ */
+
+    const slides   = Array.from(document.querySelectorAll('.slide'));
+    const tabs     = document.getElementById('tabs');
+    const stage    = document.getElementById('stage');
+    const counter  = document.getElementById('counter');
+    const btnPrev  = document.getElementById('prev');
+    const btnNext  = document.getElementById('next');
+    const btnPrint = document.getElementById('print');
+    const btnNotes = document.getElementById('notes');
+
+    let current = 0;
+    let showNotes = false;
+
+    /* 顶部 tab 按钮 */
+    slides.forEach((s, i) => {
+      const b = document.createElement('button');
+      b.type = 'button';
+      b.textContent = s.dataset.label || `Page ${i + 1}`;
+      b.addEventListener('click', () => goTo(i));
+      tabs.appendChild(b);
+    });
+
+    function goTo(i) {
+      if (i < 0 || i >= slides.length) return;
+      current = i;
+      slides.forEach((s, j) => s.classList.toggle('active', i === j));
+      counter.textContent = `${i + 1} / ${slides.length}`;
+      tabs.querySelectorAll('button').forEach((b, j) => {
+        b.classList.toggle('active', i === j);
+      });
+    }
+
+    function applyNotesVisibility() {
+      stage.classList.toggle('show-notes', showNotes);
+    }
+
+    /* 方向键切页 */
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'ArrowRight' || e.key === 'PageDown') goTo(current + 1);
+      if (e.key === 'ArrowLeft'  || e.key === 'PageUp')   goTo(current - 1);
+    });
+
+    btnPrev.addEventListener('click',  () => goTo(current - 1));
+    btnNext.addEventListener('click',  () => goTo(current + 1));
+    btnNotes.addEventListener('click', () => {
+      showNotes = !showNotes;
+      btnNotes.textContent = showNotes ? '隐藏备注' : '显示备注';
+      applyNotesVisibility();
+    });
+
+    /* 打印 / 出 PDF：让所有页都 display，触发浏览器 print */
+    btnPrint.addEventListener('click', () => {
+      document.body.classList.add('printing');
+      window.print();
+      setTimeout(() => {
+        document.body.classList.remove('printing');
+      }, 500);
+    });
+
+    /* 启动 */
+    goTo(0);
+  </script>
+</body>
+</html>
